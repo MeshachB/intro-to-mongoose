@@ -10,7 +10,41 @@ mongoose.connect(process.env.MONGODB_URI)
     console.log("MongoDB connection error:", err);
   });
 
+function mainMenu() {
+  console.log(`
+Welcome to the CRM!
 
+What would you like to do?
+
+  1. Create a customer
+  2. View all customers
+  3. Update a customer
+  4. Delete a customer
+  5. Quit
+  `); 
+
+  const choice = prompt("Number of action to run: ");
+  return choice.trim();
+} 
+
+  // create functionality 
+
+async function createCustomer() {
+  const name = prompt("Customer name: ");
+  const age = prompt("Customer age: ");
+
+  const customer = await Customer.create({name, age });
+  console.log("Created:", customer);
+} 
+
+// read functionaity 
+
+async function  viewCustomers() {
+  const customers = await Customer.find();
+  customers.forEach(c => {
+  console.log(`id: ${c.id} -- Name: ${c.name}, Age: ${c.age}`)  
+  });
+}
 
 const username = prompt('What is your name? ');
 
