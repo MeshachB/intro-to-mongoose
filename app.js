@@ -89,3 +89,33 @@ async function deleteCustomer() {
 const username = prompt('What is your name? ');
 
 console.log(`Your name is ${username}`);
+
+
+// run crm 
+
+async function runCRM() {
+  let running = true;
+
+  while (running) {
+    const choice = mainMenu();
+
+    if (choice === "1") {
+      await createCustomer();
+    } else if (choice === "2") {
+      await viewCustomers();
+    } else if (choice === "3") {
+      await updateCustomer();
+    } else if (choice === "4") {
+      await deleteCustomer();
+    } else if (choice === "5") {
+      console.log("\nExiting...");
+      running = false;
+      await mongoose.connection.close();
+      process.exit(0);
+    } else {
+      console.log("\nInvalid option. Try again.\n");
+    }
+  }
+}
+
+runCRM();
