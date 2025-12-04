@@ -66,6 +66,23 @@ async function updateCustomer(){
   }
 }
 
+// delete functionality
+
+async function deleteCustomer() {
+  console.log("Below is a list of customers:\n");
+  await viewCustomers();
+
+  const id = prompt("Enter the id of the customer to delete: ");
+
+  
+  const deleted = await Customer.findByIdAndDelete(id);
+
+  if (!deleted) {
+    console.log("No customer found with that ID.");
+  } else {
+    console.log("Customer deleted.");
+  }
+}
 
 
 
