@@ -23,7 +23,7 @@ What would you like to do?
   5. Quit
   `); 
 
-  const choice = prompt("Number of action to run: ");
+  const choice = prompt("Choose an option");
   return choice.trim();
 } 
 
@@ -44,7 +44,30 @@ async function  viewCustomers() {
   customers.forEach(c => {
   console.log(`id: ${c.id} -- Name: ${c.name}, Age: ${c.age}`)  
   });
+} 
+
+// update functionality 
+ 
+async function updateCustomer(){
+  console.log("Current customers");
+  await viewCustomers();
+
+  const id = prompt(" Enter Customer Id to update:") 
+  const name = prompt("New name: ");
+  const age = prompt("New age: ") 
+
+  const updated = await Customers.findByIdAndUpdate(id, {name, age}, {new: true });
+
+  if (!updated) {
+    console.log("No customer found with that ID.");
+  } else {
+
+    console.log(" Customer Updated:", updated);
+  }
 }
+
+
+
 
 const username = prompt('What is your name? ');
 
